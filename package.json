@@ -1,0 +1,14 @@
+{
+  "name": "photofolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PhotoFolio: photography portfolio of Arpit Gupta, built with plain HTML, CSS and JavaScript.",
+  "scripts": {
+    "start": "npx --yes serve@14 ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/er-arpitgupta/photofolio.git"
+  },
+  "author": "Arpit Gupta"
+}

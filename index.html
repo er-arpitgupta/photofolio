@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PhotoFolio - photography portfolio of Arpit Gupta: nature, sunset, mandala, wildlife and editing." />
+    <meta name="theme-color" content="#0c0c0e" />
+    <meta name="author" content="Arpit Gupta" />
+    <title>Arpit Gupta | PhotoFolio</title>
+    <!-- Link previews (LinkedIn, X, Slack, WhatsApp…). Crawlers need absolute URLs and don't run JS. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoFolio" />
+    <meta property="og:title" content="Arpit Gupta | PhotoFolio" />
+    <meta property="og:description" content="Photography portfolio of Arpit Gupta: nature, wildlife, sunsets, mandala art and digital edits in a filterable gallery with a fullscreen viewer." />
+    <meta property="og:url" content="https://er-photofolio.netlify.app/" />
+    <meta property="og:image" content="https://er-photofolio.netlify.app/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PhotoFolio: Stories told in light and colour." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem("theme"); } catch (e) { }
+            if (theme !== "light" && theme !== "dark") {
+                theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+    <link rel="icon" href="images/favicon.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="images/high_images/nature1.jpg" fetchpriority="high" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400..700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="index.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#portfolio">Skip to portfolio</a>
+
+    <header class="header">
+        <nav class="container header-inner" aria-label="Main">
+            <a class="logo" href="#home">PhotoFolio<span class="accent">.</span></a>
+            <ul class="nav-links">
+                <li><a href="#portfolio">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle colour theme">
+                        <i class="bi bi-sun-fill icon-sun" aria-hidden="true"></i>
+                        <i class="bi bi-moon-stars-fill icon-moon" aria-hidden="true"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="home">
+        <section class="container hero" aria-label="Featured photos">
+            <div class="hero-slides">
+                <figure class="hero-slide is-active">
+                    <img src="images/high_images/nature1.jpg" width="1280" height="720" alt="Featured nature photo 1"
+                        fetchpriority="high" />
+                </figure>
+                <figure class="hero-slide" aria-hidden="true">
+                    <img src="images/high_images/nature2.jpg" width="1280" height="720" alt="Featured nature photo 2"
+                        fetchpriority="low" />
+                </figure>
+                <figure class="hero-slide" aria-hidden="true">
+                    <img src="images/high_images/nature3.jpg" width="1280" height="720" alt="Featured nature photo 3"
+                        fetchpriority="low" />
+                </figure>
+            </div>
+
+            <div class="hero-content">
+                <p class="eyebrow">Photography portfolio</p>
+                <h1 class="hero-title">Stories told in <em>light</em> &amp; colour.</h1>
+                <p class="hero-text">Nature, wildlife, sunsets, mandala art and digital edits by Arpit Gupta.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#portfolio">Explore the work <i class="bi bi-arrow-down-right"
+                            aria-hidden="true"></i></a>
+                    <a class="btn btn-ghost" href="#contact">Get in touch</a>
+                </div>
+            </div>
+
+            <div class="hero-dots" role="group" aria-label="Choose featured photo">
+                <button type="button" class="is-active" aria-label="Show featured photo 1" aria-current="true"></button>
+                <button type="button" aria-label="Show featured photo 2"></button>
+                <button type="button" aria-label="Show featured photo 3"></button>
+            </div>
+        </section>
+
+        <section class="container section" id="portfolio" aria-labelledby="portfolio-title">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Portfolio</p>
+                    <h2 class="section-title" id="portfolio-title">Selected <em>work</em></h2>
+                </div>
+                <div class="filters" id="filters" role="group" aria-label="Filter photos"></div>
+            </div>
+
+            <div class="gallery" id="gallery"></div>
+            <noscript><p class="muted">Please enable JavaScript to view the portfolio.</p></noscript>
+        </section>
+
+        <section class="container section" id="contact" aria-labelledby="contact-title">
+            <div class="contact-card">
+                <p class="eyebrow">Contact</p>
+                <h2 class="section-title" id="contact-title">Let&rsquo;s create something <em>together</em>.</h2>
+                <p class="muted">Collaborations, prints or just a chat about photography &mdash; my inbox is open.</p>
+                <a class="btn btn-primary" href="mailto:er.gupta.arpit@gmail.com">
+                    <i class="bi bi-envelope-fill" aria-hidden="true"></i> er.gupta.arpit@gmail.com
+                </a>
+                <ul class="socials">
+                    <li>
+                        <a class="icon-btn" href="https://www.linkedin.com/in/er-arpit-gupta" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+                    </li>
+                    <li>
+                        <a class="icon-btn" href="https://github.com/er-arpitgupta" target="_blank"
+                            rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    </li>
+                    <li>
+                        <a class="icon-btn" href="mailto:er.gupta.arpit@gmail.com" aria-label="Email"><i
+                                class="bi bi-envelope" aria-hidden="true"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a class="logo" href="#home">PhotoFolio<span class="accent">.</span></a>
+            <p class="muted">&copy; <span id="year">2026</span> Arpit Gupta. All rights reserved.</p>
+            <a class="back-to-top" href="#home">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <dialog class="popup" id="popup" aria-label="Photo preview">
+        <figure class="popup-figure">
+            <img alt="" />
+            <figcaption class="popup-caption"></figcaption>
+        </figure>
+        <button type="button" class="icon-btn popup-close" aria-label="Close preview">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </dialog>
+</body>
+
+</html>
